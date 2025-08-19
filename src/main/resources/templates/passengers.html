@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Pasajeros</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0052cc, #0080ff);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        h1 { font-size: 2.2rem; letter-spacing: 1px; }
+
+        main { padding: 2rem; }
+
+        .table-container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #0052cc;
+            font-size: 1.6rem;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #0052cc;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) { background: #f5f7fa; }
+
+        tr:hover {
+            background: #d0e4ff;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn {
+            background-color: #0080ff;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #0052cc;
+            transform: translateY(-1px);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            background: #0080ff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+        }
+
+        @media(max-width: 768px){
+            .nav-btn, .action-btn { padding: 0.6rem 1rem; font-size: 0.9rem; }
+            th, td { padding: 0.5rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Gestión de Pasajeros</h1>
+</header>
+
+<main>
+    <div class="table-container">
+        <h2>Listado de Pasajeros</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>N° de Pasaporte</th>
+                <th>Vuelo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="passenger : ${passengers}">
+                <td th:text="${passenger.id}">1</td>
+                <td th:text="${passenger.name}">Charles Galaxy</td>
+                <td th:text="${passenger.passportNumber}">CJG4256</td>
+                <td th:text="${#lists.isEmpty(passenger.flights) ? 'Sin vuelo' : passenger.flights.get(0).flightNumber}">CJ2023</td>
+                <td>
+                    <a th:href="@{/historial-vuelos(passport=${passenger.passportNumber})}" class="action-btn">
+                        Ver Historial
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="navigation">
+            <a class="nav-btn" th:href="@{/vuelos}">Regresar a Vuelos</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

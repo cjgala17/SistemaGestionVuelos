@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Vuelos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            color: #333;
+        }
+
+        .header-bar {
+            background: linear-gradient(90deg, #0052cc, #0080ff);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .header-bar h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        form {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        form label {
+            font-weight: bold;
+            color: #0052cc;
+        }
+
+        form input {
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            background-color: #0080ff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #0052cc;
+            transform: translateY(-1px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #0052cc;
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) { background: #f5f7fa; }
+
+        tr:hover {
+            background: #d0e4ff;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: #0080ff;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0052cc;
+            transform: translateY(-1px);
+        }
+
+        @media(max-width: 768px){
+            th, td { padding: 0.5rem; font-size: 0.85rem; }
+            form { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            form input { width: 100%; }
+            form button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="header-bar">
+    <h1>Historial de Vuelos</h1>
+</div>
+
+<div class="container">
+    <div class="content-card">
+        <form th:action="@{/historial-vuelos}" method="get">
+            <input type="text" id="passport" name="passport" th:value="${searchedPassport}" placeholder="N° de Pasaporte">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID Historial</th>
+                <th>N° de Vuelo</th>
+                <th>Aerolínea</th>
+                <th>Destino</th>
+                <th>Fecha del Cambio</th>
+                <th>Estado Registrado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="record : ${historyRecords}">
+                <td th:text="${record.id}"></td>
+                <td th:text="${record.flight.flightNumber}"></td>
+                <td th:text="${record.flight.airline}"></td>
+                <td th:text="${record.flight.destination}"></td>
+                <td th:text="${#temporals.format(record.changeTime, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${record.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a th:href="@{/pasajeros}" class="btn-secondary mt-3">Regresar al listado de pasajeros</a>
+    </div>
+</div>
+</body>
+</html>
